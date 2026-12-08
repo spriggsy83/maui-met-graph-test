@@ -28,7 +28,7 @@
 		<MauiXamlInflator>SourceGen</MauiXamlInflator>
 
 		<!-- Display name -->
-		<ApplicationTitle>maui-met-graph-test</ApplicationTitle>
+		<ApplicationTitle>Met graph - MAUI</ApplicationTitle>
 
 		<!-- App Identifier -->
 		<ApplicationId>com.companyname.mauimetgraphtest</ApplicationId>
