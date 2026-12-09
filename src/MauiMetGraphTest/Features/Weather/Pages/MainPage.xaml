@@ -26,8 +26,7 @@
         <HorizontalStackLayout Spacing="16">
             <Button Text="Open .met file"
                     Command="{Binding OpenCommand}"/>
-            <Label x:Name="StatusLabel"
-                   Text="{Binding StatusText}"
+            <Label Text="{Binding StatusText}"
                    TextColor="{Binding StatusColor}"
                    VerticalOptions="Center"/>
         </HorizontalStackLayout>

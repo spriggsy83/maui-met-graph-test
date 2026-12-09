@@ -18,6 +18,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Real-world sample used by the parser tests; copied next to the test assembly. -->
+    <None Include="..\..\sample-data\AU_Goondiwindi.met" Link="sample-data\AU_Goondiwindi.met" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\MauiMetGraphTest.Core\MauiMetGraphTest.Core.csproj" />
   </ItemGroup>
 

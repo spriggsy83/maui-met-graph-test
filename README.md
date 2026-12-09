@@ -19,7 +19,7 @@ dotnet workload restore src/MauiMetGraphTest/MauiMetGraphTest.csproj
 
 Open this folder as the workspace. Select `src/MauiMetGraphTest/MauiMetGraphTest.csproj` as the startup project if prompted,
 choose a debug target, then press F5. On Windows, choose **Local Machine**. On macOS, choose a
-Mac Catalyst target or an available Android target.
+Mac Catalyst target.
 
 ## Build
 
@@ -31,13 +31,11 @@ dotnet build src/MauiMetGraphTest/MauiMetGraphTest.csproj -f net10.0-windows10.0
 
 # macOS
 dotnet build src/MauiMetGraphTest/MauiMetGraphTest.csproj -f net10.0-maccatalyst
-
-# Android
-dotnet build src/MauiMetGraphTest/MauiMetGraphTest.csproj -f net10.0-android
 ```
 
-The project does not define a native Linux desktop target. The iOS platform files are present, but
-iOS is not currently included in the project's target frameworks.
+The project targets Windows and Mac Catalyst only: there is no Android, iOS or native Linux desktop
+target. On any other host the MAUI project has no target framework, so build and test the Core and
+test projects directly instead.
 
 ## Share a Windows build
 
@@ -62,7 +60,7 @@ is still a folder deployment rather than a single-file executable. This build is
 Run the parser unit tests:
 
 ```sh
-dotnet test tests/MauiMetGraphTest.Tests/MauiMetGraphTest.Core.Tests.csproj
+dotnet test tests/MauiMetGraphTest.Tests/MauiMetGraphTest.Tests.csproj
 ```
 
 The test project references `MauiMetGraphTest.Core`, keeping parser tests independent of MAUI
