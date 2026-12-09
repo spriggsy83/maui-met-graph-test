@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MauiMetGraphTest/MauiMetGraphTest.csproj" />
+    <Project Path="src/MauiMetGraphTest.Core/MauiMetGraphTest.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MauiMetGraphTest.Tests/MauiMetGraphTest.Core.Tests.csproj" />
+  </Folder>
+</Solution>

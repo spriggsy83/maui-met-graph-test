@@ -12,12 +12,12 @@ and temperature.
 Restore the project workloads once after installing the SDK:
 
 ```sh
-dotnet workload restore maui-met-graph-test.csproj
+dotnet workload restore src/MauiMetGraphTest/MauiMetGraphTest.csproj
 ```
 
 ## Run in VS Code
 
-Open this folder as the workspace. Select `maui-met-graph-test` as the startup project if prompted,
+Open this folder as the workspace. Select `src/MauiMetGraphTest/MauiMetGraphTest.csproj` as the startup project if prompted,
 choose a debug target, then press F5. On Windows, choose **Local Machine**. On macOS, choose a
 Mac Catalyst target or an available Android target.
 
@@ -27,13 +27,13 @@ Build the target supported by the current host and installed workloads:
 
 ```sh
 # Windows
-dotnet build maui-met-graph-test.csproj -f net10.0-windows10.0.19041.0
+dotnet build src/MauiMetGraphTest/MauiMetGraphTest.csproj -f net10.0-windows10.0.19041.0
 
 # macOS
-dotnet build maui-met-graph-test.csproj -f net10.0-maccatalyst
+dotnet build src/MauiMetGraphTest/MauiMetGraphTest.csproj -f net10.0-maccatalyst
 
 # Android
-dotnet build maui-met-graph-test.csproj -f net10.0-android
+dotnet build src/MauiMetGraphTest/MauiMetGraphTest.csproj -f net10.0-android
 ```
 
 The project does not define a native Linux desktop target. The iOS platform files are present, but
@@ -44,7 +44,7 @@ iOS is not currently included in the project's target frameworks.
 For a demo, publish an unpackaged, self-contained Windows x64 build:
 
 ```powershell
-dotnet publish maui-met-graph-test.csproj `
+dotnet publish src/MauiMetGraphTest/MauiMetGraphTest.csproj `
 	-f net10.0-windows10.0.19041.0 `
 	-c Release `
 	-p:RuntimeIdentifierOverride=win-x64 `
@@ -53,7 +53,7 @@ dotnet publish maui-met-graph-test.csproj `
 	--self-contained true
 ```
 
-Zip and share the entire `bin/Release/net10.0-windows10.0.19041.0/win-x64/publish/` folder, not
+Zip and share the entire `src/MauiMetGraphTest/bin/Release/net10.0-windows10.0.19041.0/win-x64/publish/` folder, not
 just the `.exe`. The published app includes its .NET and Windows App SDK runtime dependencies, but
 is still a folder deployment rather than a single-file executable. This build is for Windows x64.
 
@@ -62,19 +62,28 @@ is still a folder deployment rather than a single-file executable. This build is
 Run the parser unit tests:
 
 ```sh
-dotnet test tests/MetParser.Tests/MetParser.Tests.csproj
+dotnet test tests/MauiMetGraphTest.Tests/MauiMetGraphTest.Core.Tests.csproj
 ```
 
-The test project compiles the production `MetParser.cs` as a linked source file. This keeps parser
-tests independent of MAUI workloads and device SDKs.
+The test project references `MauiMetGraphTest.Core`, keeping parser tests independent of MAUI
+workloads and device SDKs.
+
+## How the application fits together
+
+1. [MainPage](src/MauiMetGraphTest/Features/Weather/Pages/MainPage.xaml) exposes the MAUI UI and delegates actions to `MainPageViewModel`.
+2. `MainPageViewModel` selects a file, asks `MetParser` for a climatology, and exposes chart/status state.
+3. `MetFileService` hides platform file-picker details from the ViewModel.
+4. [MetParser](src/MauiMetGraphTest.Core/Parsing/MetParser.cs) is plain .NET Core code and has no MAUI dependency.
+5. [ClimateChartDrawable](src/MauiMetGraphTest/Features/Weather/Drawing/ClimateChartDrawable.cs) translates the parsed model into a MAUI Graphics canvas.
 
 ## Project layout
 
-- `MainPage.xaml` and `MainPage.xaml.cs`: file picker, status, and chart page
-- `MetParser.cs`: whitespace-delimited `.met` parsing and monthly aggregation
-- `ClimateChartDrawable.cs`: MAUI Graphics rendering for the rainfall and temperature chart
-- `Platforms/`: platform entry points and configuration
-- `tests/MetParser.Tests/`: platform-independent parser tests
+- `src/MauiMetGraphTest/`: MAUI application and platform-specific entry points
+- `src/MauiMetGraphTest/Features/Weather/Pages/`: weather page and ViewModel
+- `src/MauiMetGraphTest/Features/Weather/Services/`: MAUI file-picker integration
+- `src/MauiMetGraphTest/Features/Weather/Drawing/`: MAUI Graphics chart rendering
+- `src/MauiMetGraphTest.Core/`: platform-independent models and `.met` parser
+- `tests/MauiMetGraphTest.Tests/`: parser tests against the Core project
 - `.vscode/tasks.json`: build and test tasks
 
 ## Parser behavior

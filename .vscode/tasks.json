@@ -7,7 +7,7 @@
             "command": "dotnet",
             "args": [
                 "build",
-                "${workspaceFolder}/maui-met-graph-test.csproj"
+                "${workspaceFolder}/src/MauiMetGraphTest/MauiMetGraphTest.csproj"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -24,7 +24,7 @@
             "command": "dotnet",
             "args": [
                 "test",
-                "${workspaceFolder}/tests/MetParser.Tests/MetParser.Tests.csproj"
+                "${workspaceFolder}/tests/MauiMetGraphTest.Tests/MauiMetGraphTest.Core.Tests.csproj"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"

@@ -1,5 +1,9 @@
 <Solution>
-  <Folder Name="/tests/" />
-  <Project Path="maui-met-graph-test.csproj" />
-  <Project Path="tests/MetParser.Tests/MetParser.Tests.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/MauiMetGraphTest/MauiMetGraphTest.csproj" />
+    <Project Path="src/MauiMetGraphTest.Core/MauiMetGraphTest.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MauiMetGraphTest.Tests/MauiMetGraphTest.Core.Tests.csproj" />
+  </Folder>
 </Solution>

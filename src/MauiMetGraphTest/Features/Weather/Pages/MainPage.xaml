@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiMetGraphTest.Features.Weather.Pages"
+             x:Class="MauiMetGraphTest.Features.Weather.Pages.MainPage"
+             x:DataType="vm:MainPageViewModel"
+             BackgroundColor="White">
+
+    <ContentPage.MenuBarItems>
+        <MenuBarItem Text="File">
+            <MenuFlyoutItem Text="Open .met File"
+                            Command="{Binding OpenCommand}">
+                <MenuFlyoutItem.KeyboardAccelerators>
+                    <KeyboardAccelerator Modifiers="Ctrl"
+                                         Key="O"/>
+                </MenuFlyoutItem.KeyboardAccelerators>
+            </MenuFlyoutItem>
+            <MenuFlyoutSeparator/>
+            <MenuFlyoutItem Text="Exit"
+                            Clicked="OnExitClicked"/>
+        </MenuBarItem>
+    </ContentPage.MenuBarItems>
+
+    <VerticalStackLayout Padding="20"
+                         Spacing="12">
+        <HorizontalStackLayout Spacing="16">
+            <Button Text="Open .met file"
+                    Command="{Binding OpenCommand}"/>
+            <Label x:Name="StatusLabel"
+                   Text="{Binding StatusText}"
+                   TextColor="{Binding StatusColor}"
+                   VerticalOptions="Center"/>
+        </HorizontalStackLayout>
+
+        <GraphicsView x:Name="ChartView"
+                      HeightRequest="260"/>
+    </VerticalStackLayout>
+</ContentPage>
