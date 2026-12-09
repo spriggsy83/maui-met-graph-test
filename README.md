@@ -48,7 +48,10 @@ dotnet publish src/MauiMetGraphTest/MauiMetGraphTest.csproj `
 	-p:RuntimeIdentifierOverride=win-x64 `
 	-p:WindowsPackageType=None `
 	-p:WindowsAppSDKSelfContained=true `
-	--self-contained true
+  -p:SatelliteResourceLanguages=en `
+  -p:DebugType=None `
+  -p:DebugSymbols=false `
+  --self-contained true
 ```
 
 Zip and share the entire `src/MauiMetGraphTest/bin/Release/net10.0-windows10.0.19041.0/win-x64/publish/` folder, not
